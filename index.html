@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine 💖</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-image: url("background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #f5e6d3;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .container {
+            padding: 40px;
+            width: 550px;
+            max-width: 90%;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 32px;
+            text-shadow: 0 3px 12px rgba(0,0,0,0.8);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .yes { background: #4CAF50; color: white; }
+        .no { background: #f44336; color: white; }
+
+        #message {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        .quote {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Pacifico', cursive;
+            font-size: 22px;
+        }
+
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .ring {
+            font-size: 60px;
+            animation: pop 0.5s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .heart {
+            position: fixed;
+            top: -10px;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        .confetti {
+            position: fixed;
+            font-size: 20px;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            to {
+                transform: translateY(-150px) scale(2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<audio id="music" loop autoplay muted>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+    <h1>Will You Be My Valentine? ❤️</h1>
+
+    <div class="buttons">
+        <button class="yes" onclick="yesClick()">Yes ❤️</button>
+        <button class="no" onmouseover="moveNo()">No 😢</button>
+    </div>
+
+    <p id="message"></p>
+</div>
+
+<p class="quote">Love Is the Most Twisted Curse In the World 💔</p>
+
+<div class="popup" id="popup">
+    <div class="ring">💍</div>
+    <h2>I Love You ❤️</h2>
+    <p>Will you stay with me forever? 💖</p>
+</div>
+
+<script>
+// 🎵 Enable music on click
+document.body.addEventListener("click", function () {
+    let music = document.getElementById("music");
+    music.muted = false;
+    music.play();
+});
+
+// ❤️ YES CLICK
+function yesClick() {
+    document.getElementById("message").innerText = "You said YES 💖";
+    document.getElementById("popup").style.display = "flex";
+
+    for (let i = 0; i < 30; i++) {
+        let c = document.createElement("div");
+        c.innerHTML = "🎉";
+        c.classList.add("confetti");
+
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.top = Math.random() * 100 + "vh";
+
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 1000);
+    }
+}
+
+// 🔥 NO BUTTON MAGIC
+let texts = [
+    "No 😢",
+    "Please 😢",
+    "Really 💔",
+    "Trust me ❤️",
+    "Think again 🥺",
+    "Don't say no 😭",
+    "Give me a chance 💖"
+];
+
+let index = 0;
+
+function moveNo() {
+    let btn = document.querySelector(".no");
+    let yesBtn = document.querySelector(".yes");
+
+    // Move button
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 80 + "vw";
+    btn.style.top = Math.random() * 60 + "vh";
+
+    // Change text
+    index = (index + 1) % texts.length;
+    btn.innerText = texts[index];
+
+    // Grow YES button 😏
+    let size = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = (size + 2) + "px";
+}
+
+// 💖 Floating hearts
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+
+</script>
+
+</body>
+</html>
